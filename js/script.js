@@ -15,23 +15,13 @@ document.addEventListener('mouseenter', () => {
 
 
 // #projects download check container
-document.querySelector('.proj1-dlc').addEventListener('click', () => {
-    handleChange(1);
-});
-
-document.querySelector('.proj2-dlc').addEventListener('click', () => {
-    handleChange(2);
-});
-
-const handleChange = (num) => {
-
-    if (document.querySelector('.dlc-container').classList.contains('active')) {
-        document.querySelector('.dlc-container').classList.remove('active');
-    }
-
-    if (num == 1) {
-
-        const change1 = `
+// use how to write 'event delegation'
+document.addEventListener('click', (e) => {
+    if (e.target.closest('.proj1-dlc-btn-container')) {
+        if (document.querySelector('.dlc-container').classList.contains('active')) {
+            document.querySelector('.dlc-container').classList.remove('active');
+        }
+        const changeDOM1 = `
             <div class="dlc-btm1">
                 <a href="./src/project01.zip" download="">
                     <div class="dlcbtn">
@@ -50,12 +40,13 @@ const handleChange = (num) => {
                 </span>
             </div>
         `;
-
-        document.querySelector('.dlc-btm').innerHTML = change1;
-
-    } else if (num == 2) {
-
-        const change2 = `
+        document.querySelector('.dlc-btm').innerHTML = changeDOM1;
+        document.querySelector('.dlc-container').classList.add('active');
+    } else if (e.target.closest('.proj2-dlc-btn-container')) {
+        if (document.querySelector('.dlc-container').classList.contains('active')) {
+            document.querySelector('.dlc-container').classList.remove('active');
+        }
+        const changeDOM2 = `
             <div class="dlc-btm2">
                 <a href="./src/project02.zip" download="">
                     <div class="dlcbtn">
@@ -74,24 +65,17 @@ const handleChange = (num) => {
                 </span>
             </div>
         `;
-
-        document.querySelector('.dlc-btm').innerHTML = change2;
+        document.querySelector('.dlc-btm').innerHTML = changeDOM2;
+        document.querySelector('.dlc-container').classList.add('active');
+    } else if (e.target.closest('.dlcbtn')) {
+        document.querySelector('.dlc-container').classList.remove('active');
     }
-
-    document.querySelector('.dlc-container').classList.add('active');
-
-
-    document.querySelectorAll('.dlcbtn').forEach(elm => {
-        elm.addEventListener('click', () => {
-            document.querySelector('.dlc-container').classList.remove('active');
-        });
-    });
-}
+});
 
 
 // date in stump of motion
 const nows = new Date();
-document.querySelector('.stump-date').textContent = `${nows.getFullYear()}.${nows.getMonth() + 1}.${nows.getDate()}`;
+document.querySelector('.stump-date').textContent = `${nows.getFullYear()}.${String(nows.getMonth() + 1).padStart(2, '0')}.${String(nows.getDate()).padStart(2, '0')}`;
 
 // get year for footer text
 document.querySelector('.year-infoot').textContent = `${nows.getFullYear()}`;
