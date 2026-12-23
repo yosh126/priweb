@@ -1,3 +1,18 @@
+// number of viewing for this webpage
+window.addEventListener('DOMContentLoaded', () => {
+    let viewing = Number(JSON.parse(localStorage.getItem('priweb')) || []);
+    if (viewing == null) {
+        viewing = 1;
+    } else {
+        viewing += 1;
+    }
+
+    // output and save in local storage
+    document.querySelector('.viewing-counter').textContent = viewing;
+    localStorage.setItem('priweb', JSON.stringify(viewing));
+});
+
+
 // mouse stalker
 const stalker = document.getElementById('stalker-container');
 
