@@ -44,8 +44,9 @@
     .motion-container-04 {
         width: 100%;
         aspect-ratio: 5 / 4;
-        background-color: ghostwhite;
-        border: 2px solid lightgray;
+        /* background-color: ghostwhite; */
+        background: transparent;
+        border: 2px solid #bbb;
         border-radius: 10px;
         box-sizing: border-box;
         overflow: hidden;
@@ -55,8 +56,9 @@
     .motion-container-05 {
         width: 100%;
         aspect-ratio: 5 / 2;
-        background-color: ghostwhite;
-        border: 2px solid lightgray;
+        /* background-color: ghostwhite; */
+        background: transparent;
+        border: 2px solid #bbb;
         border-radius: 10px;
         box-sizing: border-box;
         overflow: hidden;
